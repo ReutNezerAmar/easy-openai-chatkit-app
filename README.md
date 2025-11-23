@@ -1,4 +1,4 @@
-# ChatKit Starter Template
+# AgentKit Amazing
 
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![NextJS](https://img.shields.io/badge/Built_with-NextJS-blue)
@@ -52,13 +52,64 @@ npm run dev
 
 Visit `http://localhost:3000` and start chatting. Use the prompts on the start screen to verify your workflow connection, then customize the UI or prompt list in [`lib/config.ts`](lib/config.ts) and [`components/ChatKitPanel.tsx`](components/ChatKitPanel.tsx).
 
-### 5. Deploy your app
+### 5. Deploy to Vercel
+
+This app is configured for easy deployment to Vercel. Follow these steps:
+
+#### Option A: Deploy via Vercel Dashboard
+
+1. **Push your code to GitHub** (if not already done):
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/your-username/agentkit-amazing.git
+   git push -u origin main
+   ```
+
+2. **Import to Vercel**:
+   - Go to [vercel.com](https://vercel.com) and sign in
+   - Click "New Project"
+   - Import your GitHub repository
+   - Vercel will auto-detect Next.js settings
+
+3. **Configure Environment Variables**:
+   - In the Vercel project settings, go to "Environment Variables"
+   - Add the following variables:
+     - `OPENAI_API_KEY` - Your OpenAI API key
+     - `NEXT_PUBLIC_CHATKIT_WORKFLOW_ID` - Your ChatKit workflow ID (starts with `wf_...`)
+     - (Optional) `CHATKIT_API_BASE` - Custom API base URL
+
+4. **Deploy**:
+   - Click "Deploy"
+   - Vercel will build and deploy your app automatically
+
+#### Option B: Deploy via Vercel CLI
+
+1. **Install Vercel CLI**:
+   ```bash
+   npm i -g vercel
+   ```
+
+2. **Deploy**:
+   ```bash
+   vercel
+   ```
+   Follow the prompts and add your environment variables when asked.
+
+#### Important: Domain Verification
+
+Before deploying, you need to verify your domain by adding it to the [Domain allowlist](https://platform.openai.com/settings/organization/security/domain-allowlist) on your OpenAI dashboard. Add your Vercel domain (e.g., `your-app.vercel.app`) to the allowlist.
+
+#### Test Build Locally
+
+Before deploying, test the production build:
 
 ```bash
 npm run build
+npm start
 ```
-
-Before deploying your app, you need to verify the domain by adding it to the [Domain allowlist](https://platform.openai.com/settings/organization/security/domain-allowlist) on your dashboard.
 
 ## Customization Tips
 
